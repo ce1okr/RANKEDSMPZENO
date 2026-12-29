@@ -7,7 +7,7 @@ gameplay:
   # true = killing a higher-ranked player does NOT swap ranks
   keep-ranks: false
   # Experimental: only players holding a Dragon Egg can see the locator bar
-  dragon-egg-locator: false
+  dragon-egg-locator: true
 
 # One value per rank, #1 first, #20 last
 ranks:
