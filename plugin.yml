@@ -1,0 +1,27 @@
+name: RankedSMP
+version: 1.0.0
+main: rankedsmp.RankedPlugin
+api-version: '26.3'
+description: Ranked SMP with extra inventory and item limits
+softdepend: [PlaceholderAPI, TAB]
+commands:
+  rankedsmp:
+    description: Ranked SMP commands
+    aliases: [rsmp]
+  extrainventory:
+    description: Open your extra inventory (ranks 1-10)
+    aliases: [ei, einv]
+  spear:
+    description: Restore the rank 1 spear
+  itemlimit:
+    description: Limit how many of an item each player can hold
+    usage: /itemlimit <add|remove|list> [item] [amount]
+    permission: itemlimit.admin
+permissions:
+  rankedsmp.admin:
+    default: op
+  itemlimit.admin:
+    default: op
+  itemlimit.bypass:
+    description: Ignore item limits
+    default: false
