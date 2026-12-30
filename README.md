@@ -4,7 +4,7 @@ Paper 26.3 plugin, Java 25. Written from the feature description of the RankedSM
 plugin on Modrinth; no code from it is used.
 
 ## Install
-Put `RankedSMP-1.0.0.jar` in the server's `plugins` folder, restart, then run `/rankedsmp start`.
+Put `RankedSMP-1.1.0.jar` in the server's `plugins` folder, restart, then run `/rankedsmp start`.
 
 ## Commands
 | Command | Who | What it does |
@@ -25,12 +25,30 @@ Put `RankedSMP-1.0.0.jar` in the server's `plugins` folder, restart, then run `/
 One total across inventory, armor, offhand, cursor, crafting grid, extra inventory,
 and shulker boxes or bundles being carried. Ender chest is not counted. Extras are
 dropped. Creative, spectator and `itemlimit.bypass` are exempt. The hammer and the
-rank #1 spear are never limited.
+rank items are never limited.
 
-## Champion's Spear
-Rank #1 receives an unbreakable Netherite Spear with Lunge III. It cannot be dropped
-and stays with its owner on death, moving on only if #1 changes. Old copies are
-deleted. Other Lunge III spears and books are lowered to Lunge II when a player has them.
+## Ranks 1-5
+`/rankedsmp start` only hands out ranks 6-20. Only the owner (`owner` in config.yml)
+can give, move or remove ranks 1-5.
+
+| Rank | Item (all unbreakable) |
+|---|---|
+| 1 | Netherite Spear: Lunge III, Sharpness V, Knockback II, Looting III |
+| 2 | Netherite Chestplate: Protection IV, Curse of Binding |
+| 3 | Netherite Leggings: Protection IV, Swift Sneak III, Curse of Binding |
+| 4 | Netherite Boots: Protection IV, Depth Strider III, Feather Falling IV, Soul Speed III, Curse of Binding |
+| 5 | Netherite Helmet: Protection IV, Aqua Affinity, Respiration III, Curse of Binding |
+
+Armor is equipped automatically. A ranked player who kills the holder takes the item;
+it goes back to the rank when that rank changes hands. Rank items can't be dropped.
+To replace a lost one, the owner runs `rank set` with the same rank again (`/spear` for #1).
+
+**Elytra (rank 2):** right-click an elytra while wearing the chestplate to attach wings.
+Keep the elytra in your inventory; it wears out as you fly. Right-click again to detach.
+
+## Server-wide rules
+Other netherite armor becomes diamond. Protection is capped at III, Sharpness at V,
+and Lunge is removed from everything except the rank 1 spear.
 
 ## Source layout
     build.gradle.kts
